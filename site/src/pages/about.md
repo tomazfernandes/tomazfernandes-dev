@@ -18,6 +18,15 @@ I write about distributed systems: reliability, observability, messaging, and sh
 - Author of Spring Cloud AWS SQS articles on <a href="https://www.baeldung.com/author/tomazfernandes" target="_blank" rel="noopener noreferrer">Baeldung</a>.
 - Contributed the <a href="https://docs.spring.io/spring-kafka/reference/retrytopic.html" target="_blank" rel="noopener noreferrer">non-blocking delayed retries</a> feature in Spring for Apache Kafka.
 
+## Writing elsewhere
+
+On <a href="https://www.baeldung.com/author/tomazfernandes" target="_blank" rel="noopener noreferrer">Baeldung</a>:
+
+- <a href="https://www.baeldung.com/java-spring-cloud-aws-v3-intro" target="_blank" rel="noopener noreferrer">Introduction to Spring Cloud AWS 3.0</a>
+- <a href="https://www.baeldung.com/java-spring-cloud-aws-v3-message-acknowledgement" target="_blank" rel="noopener noreferrer">Message Acknowledgement in Spring Cloud AWS SQS v3</a>
+- <a href="https://www.baeldung.com/spring-cloud-aws-fifo-queue-support" target="_blank" rel="noopener noreferrer">FIFO Queue Support in Spring Cloud AWS</a>
+- <a href="https://www.baeldung.com/spring-cloud-aws-v3-message-conversion" target="_blank" rel="noopener noreferrer">Message Conversion in Spring Cloud AWS v3</a>
+
 ## About this site
 
 The [Examples](/examples/) section contains runnable examples for selected posts.

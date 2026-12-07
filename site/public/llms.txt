@@ -11,6 +11,10 @@
 - **Spring contributions:** Contributed the [non-blocking delayed retries](https://docs.spring.io/spring-kafka/reference/retrytopic.html) feature in Spring for Apache Kafka.
 - **Community:** [AWS Community Builder](https://builder.aws.com/community/@tomazfernandes).
 - **Writing elsewhere:** Author of Spring Cloud AWS SQS articles on [Baeldung](https://www.baeldung.com/author/tomazfernandes).
+  - [Introduction to Spring Cloud AWS 3.0](https://www.baeldung.com/java-spring-cloud-aws-v3-intro)
+  - [Message Acknowledgement in Spring Cloud AWS SQS v3](https://www.baeldung.com/java-spring-cloud-aws-v3-message-acknowledgement)
+  - [FIFO Queue Support in Spring Cloud AWS](https://www.baeldung.com/spring-cloud-aws-fifo-queue-support)
+  - [Message Conversion in Spring Cloud AWS v3](https://www.baeldung.com/spring-cloud-aws-v3-message-conversion)
 
 ## Canonical identities
 
