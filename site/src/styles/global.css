@@ -5,19 +5,23 @@
 
 :root,
 html[data-theme="light"] {
-  --background: #fdfdfd;
-  --foreground: #282728;
-  --accent: #006cac;
-  --muted: #e6e6e6;
-  --border: #ece9e9;
+  --background: #f6f3ec;
+  --foreground: #1d1c19;
+  --accent: #0d6b66;
+  --muted: #ebe5d8;
+  --border: #ddd6c8;
+  --soft: #5d5a52;
+  --paper: #fbf9f4;
 }
 
 html[data-theme="dark"] {
-  --background: #212737;
-  --foreground: #eaedf3;
-  --accent: #ff6b01;
-  --muted: #343f60;
-  --border: #ab4b08;
+  --background: #171614;
+  --foreground: #ece7dc;
+  --accent: #6cc3b8;
+  --muted: #2a2824;
+  --border: #34312b;
+  --soft: #a39d90;
+  --paper: #1d1c19;
 }
 
 @theme inline {
@@ -28,6 +32,9 @@ html[data-theme="dark"] {
   --color-accent: var(--accent);
   --color-muted: var(--muted);
   --color-border: var(--border);
+  --color-soft: var(--soft);
+  --color-paper: var(--paper);
+  --font-serif: "Charter", "Iowan Old Style", "New York", ui-serif, Georgia, serif;
 }
 
 @layer base {

@@ -8,6 +8,7 @@ import IconFacebook from "@/assets/icons/IconFacebook.svg";
 import IconTelegram from "@/assets/icons/IconTelegram.svg";
 import IconPinterest from "@/assets/icons/IconPinterest.svg";
 import IconBrandAws from "@/assets/icons/IconBrandAws.svg";
+import IconRss from "@/assets/icons/IconRss.svg";
 import { SITE } from "@/config";
 
 interface Social {
@@ -41,6 +42,12 @@ export const SOCIALS: Social[] = [
     href: "https://builder.aws.com/community/@tomazfernandes",
     linkTitle: `${SITE.title} on AWS Community Builders`,
     icon: IconBrandAws,
+  },
+  {
+    name: "RSS",
+    href: "/rss.xml",
+    linkTitle: `${SITE.title} RSS feed`,
+    icon: IconRss,
   },
 ] as const;
 

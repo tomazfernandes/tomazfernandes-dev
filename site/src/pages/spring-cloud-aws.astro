@@ -5,9 +5,10 @@ import Footer from "@/components/Footer.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import { SITE } from "@/config";
 
-const title = "Spring Cloud AWS";
+const title = "Open-source work";
+const pageTitle = "Open-source work: Spring Cloud AWS and Spring Kafka";
 const description =
-  "Lead maintainer of the SQS integration in Spring Cloud AWS, which I rebuilt for 3.0: the problems behind it, its design, and my Spring Kafka retries work.";
+  "My open-source work: lead maintainer of the SQS integration in Spring Cloud AWS, and the non-blocking retries I contributed to Spring for Apache Kafka.";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
@@ -16,10 +17,16 @@ const sqsReadme = `${repo}/blob/main/spring-cloud-aws-sqs/README.md`;
 const post = "/posts/from-sqslistener-to-your-method/";
 
 // The project in numbers (from the draft). Kept as a quiet strip.
-const stats = [
-  { value: "~1,700", label: "public build files declare the SQS starter" },
-  { value: "250+", label: "people who took part in issues, pull requests and discussions" },
-  { value: "100+", label: "pull requests merged" },
+// Dates checked on GitHub, 12 Dec 2026.
+const timeline = [
+  { when: "Jan 2021", what: "Topic-based retry support", href: "https://github.com/spring-projects/spring-kafka/pull/1664", after: "opened in Spring for Apache Kafka" },
+  { when: "Apr 2021", what: "Spring for Apache Kafka 2.7 released", href: "https://github.com/spring-projects/spring-kafka/releases/tag/v2.7.0", after: "with non-blocking retries" },
+  { when: "Mar 2022", what: "Listed as an author in the Spring for Apache Kafka docs", href: "https://docs.spring.io/spring-kafka/docs/2.8.4/reference/html/" },
+  { when: "May 2022", what: "Add SQS Support", href: "https://github.com/awspring/spring-cloud-aws/pull/374", after: "my first pull request for the new SQS integration" },
+  { when: "Aug 2022", what: "Joined the Spring Cloud AWS core team", href: "https://github.com/awspring/spring-cloud-aws/pull/488", after: "added to the team list and code owners" },
+  { when: "May 2023", what: "Spring Cloud AWS 3.0 released", href: "https://github.com/awspring/spring-cloud-aws/releases/tag/v3.0.0", after: "with the new SQS integration" },
+  { when: "Mar 2026", what: "Joined the AWS Community Builders program", href: "https://builder.aws.com/community/@tomazfernandes", after: "in recognition of my work on Spring Cloud AWS" },
+  { when: "Dec 2026", what: "Guidelines for coding agents", href: "https://github.com/awspring/spring-cloud-aws/pull/1750", after: "for the project, then", more: { text: "for the SQS module", href: "https://github.com/awspring/spring-cloud-aws/pull/1761" } },
 ];
 
 const stages = [
@@ -28,6 +35,14 @@ const stages = [
   { name: "Processing", detail: "through interceptors and error handlers" },
   { name: "Acknowledgement", detail: "batched in the background, or immediate" },
 ];
+
+const stats = [
+  { value: "1,200+", label: "public repositories declare the SQS starter" },
+  { value: "250+", label: "people who took part in issues, pull requests and discussions" },
+  { value: "140+", label: "pull requests I authored or reviewed" },
+  { value: "160+", label: "issues where I guided contributors" },
+];
+
 
 const links = [
   {
@@ -46,7 +61,7 @@ const links = [
 // Third-party writing and talks, each one opened and checked in December 2026.
 const references: { group: string; items: { title: string; href: string; meta: string }[] }[] = [
   {
-    group: "Spring Cloud AWS SQS",
+    group: "By others",
     items: [
       {
         title: "Announcing Spring Cloud AWS 3.0.0",
@@ -68,35 +83,15 @@ const references: { group: string; items: { title: string; href: string; meta: s
         href: "https://howtodoinjava.com/spring-cloud/aws-sqs-with-spring-cloud-aws/",
         meta: "Tutorial · HowToDoInJava",
       },
-    ],
-  },
-  {
-    group: "Spring for Apache Kafka non-blocking retries",
-    items: [
-      {
-        title: "Building Reliable Reprocessing and Dead Letter Queues with Apache Kafka",
-        href: "https://www.uber.com/blog/reliable-reprocessing/",
-        meta: "Uber Engineering blog · February 2018 · the pattern the feature follows",
-      },
       {
         title: "Spring for Apache Kafka 2.7.0 Available",
         href: "https://spring.io/blog/2021/04/14/spring-for-apache-kafka-2-7-0-available",
-        meta: "Spring blog · April 2021 · the release that shipped it",
-      },
-      {
-        title: "Non-Blocking Retries",
-        href: "https://docs.spring.io/spring-kafka/reference/retrytopic.html",
-        meta: "Spring for Apache Kafka reference documentation",
-      },
-      {
-        title: "Spring for Apache Kafka reference documentation, 2.8.4",
-        href: "https://docs.spring.io/spring-kafka/docs/2.8.4/reference/html/",
-        meta: "Lists me among the authors · March 2022",
+        meta: "Spring blog · April 2021 · the release that shipped non-blocking retries",
       },
     ],
   },
   {
-    group: "My own writing",
+    group: "By me",
     items: [
       {
         title: "What Happens Between @SqsListener and Your Method",
@@ -140,76 +135,36 @@ const eyebrow = "mb-1 text-xs font-medium tracking-wider uppercase opacity-75";
 const issue = (repoPath: string, n: number) => `https://github.com/${repoPath}/issues/${n}`;
 ---
 
-<Layout title={`${title} | ${SITE.title}`} description={description}>
+<Layout
+  title={`${pageTitle} | ${SITE.title}`}
+  description={description}
+  ogImage="/spring-cloud-aws/og.png"
+>
   <Header />
   <Breadcrumb />
   <main id="main-content" class="app-layout mb-28">
     <article class="app-prose max-w-app text-foreground">
       <header>
-        <h1 class="text-2xl tracking-wider sm:text-3xl">{title}</h1>
-        <p class="text-lg">
-          I've been the lead maintainer of the Amazon SQS integration in <a
+        <h1 class="text-3xl leading-tight sm:text-4xl">{title}</h1>
+        <p>
+          I'm the lead maintainer of the Amazon SQS integration in <a
             href={`${repo}#getting-in-touch`}
             {...ext}>Spring Cloud AWS</a
-          > since I redesigned and rebuilt it from the ground up for 3.0 in 2022. Before that, I contributed the <a
+          > (1,100+ GitHub stars), having joined the team while redesigning and rebuilding it from the ground up for 3.0 in 2022.
+        </p>
+        <p>
+          Before that, I contributed the <a
             href="https://docs.spring.io/spring-kafka/reference/retrytopic.html"
             {...ext}>non-blocking delayed retries</a
-          > feature to Spring for Apache Kafka.
-        </p>
-        <p class="mt-4 text-lg">
-          This page tells a bit of the story behind that work: the problems the
-          3.0 rewrite set out to solve, the design decisions behind it, and some
-          of what has been written about it.
+          > feature to Spring for Apache Kafka, and I'm listed as an author in <a
+            href="https://github.com/spring-projects/spring-kafka/blob/main/spring-kafka-docs/src/main/antora/modules/ROOT/pages/index.adoc"
+            {...ext}>its docs</a
+          >.
         </p>
       </header>
 
-      <h2>The SQS integration</h2>
-      <p>
-        Spring Cloud AWS connects Spring applications to AWS services. Its SQS
-        module lets you consume messages by annotating a method with <code
-          >@SqsListener</code
-        >, send and receive them with <code>SqsTemplate</code>, and work with
-        both standard and FIFO queues.
-      </p>
-      <div class={problem}>
-        <p class={eyebrow}>The problem</p>
-        <p class="text-[0.95em] leading-relaxed">
-          Spring Cloud AWS 2.x was widely used across the Java ecosystem, but its SQS integration was much simpler, and its limits showed under load. Its poller
-          fetched a batch, then waited for every message in it to finish before
-          polling again, so throughput was <a href={issue("awspring/spring-cloud-aws", 23)} {...ext} class={textLink}
-            >"constrained by the most slowly handled message in the batch"</a
-          >.
-        </p>
-        <p class="mt-2 text-[0.95em] leading-relaxed">
-          The worker pool was sized from the batch size, so concurrency and
-          batch size <a href={issue("spring-attic/spring-cloud-aws", 379)} {...ext} class={textLink}
-            >could not be set apart</a
-          >. Users had been asking for <a href={issue("spring-attic/spring-cloud-aws", 166)} {...ext} class={textLink}
-            >non-blocking processing</a
-          > since 2016. Fixing it needed a rewrite on the <a href={issue("awspring/spring-cloud-aws", 20)} {...ext} class={textLink}
-            >AWS SDK v2</a
-          >.
-        </p>
-      </div>
-
-      <h2>My role</h2>
-      <p>
-        <a
-          href="https://github.com/awspring/spring-cloud-aws/pull/374"
-          {...ext}>"Add SQS Support"</a
-        >, in May 2022, was the first of many pull requests I opened to build
-        the new integration. Three months later I joined
-        the core team, and I've led the SQS module since: reviewing and merging pull
-        requests, collaborating with users and contributors in issues and discussions, and shaping its
-        architecture and direction. In recognition of my work on the project, I
-        was invited to join the <a
-          href="https://builder.aws.com/community/@tomazfernandes"
-          {...ext}>AWS Community Builders</a
-        > program.
-      </p>
-
       <p class:list={["not-prose mt-8", eyebrow]}>SQS, since Spring Cloud AWS 3.0</p>
-      <dl class:list={[strip, "mt-2 sm:grid-cols-3"]} aria-label="SQS in numbers">
+      <dl class:list={[strip, "mt-2 sm:grid-cols-4"]} aria-label="SQS in numbers">
         {
           stats.map(s => (
             <div class="flex flex-col">
@@ -220,68 +175,134 @@ const issue = (repoPath: string, n: number) => `https://github.com/${repoPath}/i
         }
       </dl>
 
+      <p class:list={["not-prose mt-6", eyebrow]}>Spring Kafka non-blocking retries</p>
+      <dl class:list={[strip, "mt-2 sm:grid-cols-4"]} aria-label="Retryable topics in numbers">
+        <div class="flex flex-col">
+          <dt class="order-2 text-xs opacity-75">
+            public source files use <code>@RetryableTopic</code>
+          </dt>
+          <dd class="order-1 font-semibold tabular-nums">2,700+</dd>
+        </div>
+        <div class="flex flex-col">
+          <dt class="order-2 text-xs opacity-75">of my pull requests merged</dt>
+          <dd class="order-1 font-semibold tabular-nums">27</dd>
+        </div>
+        <div class="flex flex-col">
+          <dt class="order-2 text-xs opacity-75">lines of code, tests and docs I added</dt>
+          <dd class="order-1 font-semibold tabular-nums">~18,000</dd>
+        </div>
+        <div class="flex flex-col">
+          <dt class="order-2 text-xs opacity-75">changes to its code since, by other contributors</dt>
+          <dd class="order-1 font-semibold tabular-nums">78</dd>
+        </div>
+      </dl>
       <p class="text-xs opacity-75">
-        As of December 2026. The build file count does
-        not include private company repositories.
+        As of December 2026. The counts cover public repositories only; the SQS integration and Spring Kafka's non-blocking retries are also used by private companies worldwide.
       </p>
 
-      <h2>Design decisions</h2>
+
+      <h2>Open-source milestones</h2>
       <p>
-        The module's assembly and configuration follow Spring for Apache Kafka, so they
-        feel familiar to Spring users. The runtime underneath, a pipeline of composable
-        stages, I designed specifically for SQS and the AWS SDK v2. A fluent API on top keeps
-        configuring containers and sending messages short and readable.
+        From my first contribution to Spring for Apache Kafka in 2021, through
+        rebuilding the SQS integration in Spring Cloud AWS, to making the project
+        agent-friendly.
+      </p>
+      <ol class="not-prose my-6 border-l border-border">
+        {
+          timeline.map(t => (
+            <li class="relative grid gap-1 py-2.5 pl-6 sm:grid-cols-[7.5rem_1fr] sm:gap-4">
+              <span class="absolute top-[1.15rem] -left-[4.5px] size-2 rounded-full bg-accent" />
+              <span class="font-code text-xs leading-6 font-semibold text-foreground">{t.when}</span>
+              <span>
+                {t.href ? <a href={t.href} {...ext} class="text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">{t.what}</a> : t.what}{t.after && <span class="text-soft">, {t.after}</span>}{t.more && <span class="text-soft"> <a href={t.more.href} {...ext} class="text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent">{t.more.text}</a></span>}
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+      <p>
+        Since joining the Spring Cloud AWS core team, I've led the SQS module: reviewing and merging pull requests,
+        collaborating with users and contributors in issues and discussions, and
+        shaping its architecture and direction.
       </p>
       <p>
-        Each <code>@SqsListener</code> runs on that pipeline's four stages. FIFO
-        queues keep ordering within each message group while still processing
-        different groups in parallel.
+        To enable contributors and maintainers to move faster with AI agents
+        without lowering the bar on quality, I wrote the project's <a href={issue("awspring/spring-cloud-aws", 1750).replace("issues", "pull")} {...ext}
+          >guidelines for coding agents</a
+        > and strengthened the CI with <a href={issue("awspring/spring-cloud-aws", 1665).replace("issues", "pull")} {...ext}
+          >faster builds</a
+        > and <a href={issue("awspring/spring-cloud-aws", 1738).replace("issues", "pull")} {...ext}>stricter checks</a
+        > that enforce correctness before a pull request is reviewed.
       </p>
 
-      <figure class="not-prose my-6">
-        <ol
-          class="flex flex-col items-stretch gap-2 sm:flex-row sm:items-stretch sm:gap-0"
-          aria-label="Listener pipeline stages, in order"
-        >
+      <h2>The projects</h2>
+      <section class="my-4 rounded-sm border border-border bg-paper">
+        <header class="p-4 pb-0 sm:p-5 sm:pb-0">
+          <span>
+            <span class="block font-serif text-2xl leading-tight font-semibold text-foreground">Spring Cloud AWS</span>
+            <span class="block font-serif text-xl leading-snug text-accent">SQS integration</span>
+            <span class="mt-2 block text-sm font-normal text-soft">Why it was rebuilt for 3.0, and how it works</span>
+          </span>
+        </header>
+        <div class="px-4 pb-4 sm:px-5 sm:pb-5">
+      <p>
+        Spring Cloud AWS connects Spring applications to AWS services. Its SQS
+        module lets you consume messages by annotating a method with <code
+          >@SqsListener</code
+        >, send and receive them with <code>SqsTemplate</code>, and work with
+        both standard and FIFO queues.
+      </p>
+      <div class={problem}>
+        <p class={eyebrow}>The problem</p>
+        <p class="text-[0.95em] leading-relaxed">
+          Spring Cloud AWS 2.x was widely used across the Java ecosystem, but its
+          SQS poller fetched a batch, then waited for every message in it to
+          finish before polling again, so throughput was <a href={issue("awspring/spring-cloud-aws", 23)} {...ext} class={textLink}
+            >"constrained by the most slowly handled message in the batch"</a
+          >. Users had been asking for <a href={issue("spring-attic/spring-cloud-aws", 166)} {...ext} class={textLink}
+            >non-blocking processing</a
+          > since 2016, and fixing it needed a rewrite on the <a href={issue("awspring/spring-cloud-aws", 20)} {...ext} class={textLink}
+            >AWS SDK v2</a
+          >.
+        </p>
+      </div>
+
+      <p>
+        I redesigned and rebuilt it as an asynchronous pipeline with
+        back-pressure, FIFO ordering, batching and acknowledgement handling.
+      </p>
+      <figure class="not-prose my-5">
+        <ol class="grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="Listener pipeline stages, in order">
           {
             stages.map((stage, i) => (
-              <li class="flex flex-col items-center sm:flex-1 sm:flex-row">
-                <div class="w-full flex-1 self-stretch rounded-md border border-accent/60 bg-background px-3 py-2.5 text-center">
-                  <span class="block font-code text-xs opacity-75">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span class="block text-sm font-semibold">{stage.name}</span>
-                  <span class="mt-0.5 block text-xs opacity-80">
-                    {stage.detail}
-                  </span>
-                </div>
-                {i < stages.length - 1 && (
-                  <span
-                    aria-hidden="true"
-                    class="px-1.5 pt-2 text-accent sm:pt-0"
-                  >
-                    <span class="sm:hidden">↓</span>
-                    <span class="hidden sm:inline">→</span>
-                  </span>
-                )}
+              <li class="rounded-md border border-accent/50 bg-background px-3 py-2 text-center">
+                <span class="block font-code text-[0.7rem] text-soft">{String(i + 1).padStart(2, "0")}</span>
+                <span class="block text-sm font-semibold">{stage.name}</span>
+                <span class="mt-0.5 block text-xs text-soft">{stage.detail}</span>
               </li>
             ))
           }
         </ol>
-        <figcaption class="mt-2 text-center text-xs opacity-75">
-          The stages each <code class="font-code">@SqsListener</code> runs on.
+        <figcaption class="mt-2 text-center text-xs text-soft">
+          The four stages every <code class="font-code">@SqsListener</code> runs on.
         </figcaption>
       </figure>
-
       <p>
-        I walk through these stages, and how a listener is assembled at startup,
-        in my post <a href={post}
-          >What Happens Between <code>@SqsListener</code> and Your Method</a
-        >. The module's <a href={sqsReadme} {...ext}>architectural overview</a
-        > covers the design in more depth.
+        For a walkthrough of how it works, read my post <a href={post}
+          >What Happens Between @SqsListener and Your Method</a
+        >.
       </p>
-
-      <h2>Before Spring Cloud AWS: Spring for Apache Kafka</h2>
+        </div>
+      </section>
+      <section class="my-4 rounded-sm border border-border bg-paper">
+        <header class="p-4 pb-0 sm:p-5 sm:pb-0">
+          <span>
+            <span class="block font-serif text-2xl leading-tight font-semibold text-foreground">Spring for Apache Kafka</span>
+            <span class="block font-serif text-xl leading-snug text-accent">Non-blocking delayed retries</span>
+            <span class="mt-2 block text-sm font-normal text-soft">The problem, and the feature I contributed</span>
+          </span>
+        </header>
+        <div class="px-4 pb-4 sm:px-5 sm:pb-5">
       <div class={problem}>
         <p class={eyebrow}>The problem</p>
         <p class="text-[0.95em] leading-relaxed">
@@ -312,41 +333,40 @@ const issue = (repoPath: string, n: number) => `https://github.com/${repoPath}/i
         keeps flowing.
       </p>
       <p>
-        I kept working on it through April 2022, with <a
-          href="https://github.com/spring-projects/spring-kafka/pulls?q=is%3Apr+is%3Amerged+author%3Atomazfernandes"
-          {...ext}>21 merged pull requests</a
+        I kept working on it closely with the team through April 2022, with <a
+          href="https://github.com/spring-projects/spring-kafka/commits/main/?author=tomazfernandes"
+          {...ext}>27 merged pull requests</a
         >, and answered questions about it on <a
           href="https://stackoverflow.com/users/3692447/tomaz-fernandes"
           {...ext}>Stack Overflow</a
         >. Most of my answers there are about Spring Kafka. In March 2022 I was
-        added to the authors of the <a
+        listed as an author in the <a
           href="https://docs.spring.io/spring-kafka/docs/2.8.4/reference/html/"
+          {...ext}>Spring for Apache Kafka docs</a
+        >.
+      </p>
+      <p>
+        To learn more about it, see the <a
+          href="https://docs.spring.io/spring-kafka/reference/retrytopic.html"
           {...ext}>reference documentation</a
-        >. Thanks to the Spring for Apache Kafka team, and especially Gary
+        >.
+      </p>
+        </div>
+      </section>
+
+      <h2>Thank you!</h2>
+      <p>
+        My open-source work wouldn't be possible without amazing communities.
+      </p>
+      <p>
+        In Spring for Apache Kafka, thanks to the team, and especially Gary
         Russell and Artem Bilan, for the reviews and guidance.
       </p>
-
-      <p class:list={["not-prose mt-8", eyebrow]}>Retryable topics today</p>
-      <dl class:list={[strip, "mt-2"]} aria-label="Retryable topics in numbers">
-        <div class="flex flex-col">
-          <dt class="order-2 text-xs opacity-75">
-            public source files use <code>@RetryableTopic</code>
-          </dt>
-          <dd class="order-1 font-semibold tabular-nums">~2,700</dd>
-        </div>
-      </dl>
-      <p class="text-xs opacity-75">
-        As of December 2026. Does not include private company repositories.
-      </p>
-
-      <h2>Thank you</h2>
       <p>
-        The module is better for the people who contributed to it. Thanks to my
-        fellow maintainers, Maciej Walkowiak and Matej Nedic, and to everyone
-        who has contributed to the project. Thanks also to Agim Emruli and Alain
-        Sahli, who started Spring Cloud AWS and wrote the first version of its SQS
-        integration.
-        The full list of contributors is on the <a
+        In Spring Cloud AWS, thanks to my fellow maintainers, Maciej Walkowiak
+        and Matej Nedic; to Agim Emruli and Alain Sahli, who started the project
+        and wrote the first version of its SQS integration; and to everyone who
+        has contributed, all listed on the <a
           href={`${repo}/graphs/contributors`}
           {...ext}>contributors page</a
         >.
@@ -356,11 +376,11 @@ const issue = (repoPath: string, n: number) => `https://github.com/${repoPath}/i
         for inviting me to join.
       </p>
 
-      <h2>Some of what has been said about it</h2>
+      <h2>Further reading</h2>
       {
         references.map(g => (
           <section class="not-prose mt-5">
-            <h3 class:list={[eyebrow, "not-italic"]}>{g.group}</h3>
+            <h3 class:list={[eyebrow, "not-italic font-app"]}>{g.group}</h3>
             <ul class="mt-2 divide-y divide-foreground/10 border-y border-foreground/10">
               {g.items.map(r => (
                 <li class="py-2.5">

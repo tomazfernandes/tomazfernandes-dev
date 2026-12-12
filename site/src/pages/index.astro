@@ -3,18 +3,37 @@ import { getCollection } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
-import LinkButton from "@/components/LinkButton.astro";
-import Card from "@/components/Card.astro";
+import { postUrl } from "@/utils/postUrl";
 import getSortedPosts from "@/utils/getSortedPosts";
-import IconRss from "@/assets/icons/IconRss.svg";
-import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
 import { SITE } from "@/config";
 
 const posts = await getCollection("blog");
 
 const sortedPosts = getSortedPosts(posts);
-const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
-const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
+const start = sortedPosts.find(({ data }) => data.featured) ?? sortedPosts[0];
+const morePosts = sortedPosts.filter(p => p !== start).slice(0, SITE.postPerIndex);
+
+const eyebrow = "font-code text-xs tracking-[0.14em] text-soft uppercase";
+const link = "text-accent underline decoration-1 underline-offset-[3px]";
+
+// Same figures as the Spring Cloud AWS page (December 2026).
+const projects = [
+  {
+    project: "Spring Cloud AWS",
+    feature: "SQS integration",
+    line: "I redesigned and rebuilt it from the ground up for 3.0, and I've been the module's lead maintainer since 2022.",
+    value: "1,200+",
+    label: "public repositories declare the SQS starter",
+  },
+  {
+    project: "Spring for Apache Kafka",
+    feature: "Non-blocking delayed retries",
+    line: "I contributed the feature, released in 2.7, and kept working on it with the team.",
+    value: "2,700+",
+    label: "public source files use @RetryableTopic",
+  },
+];
+
 
 const personSchema = {
   "@type": "Person",
@@ -50,111 +69,112 @@ const structuredData = [
 <Layout structuredData={structuredData}>
   <Header />
   <main id="main-content" data-layout="index" class="app-layout">
-    <section id="hero" class:list={["pt-8 pb-6", "border-b border-border dark:border-opacity-30"]}>
-      <div class="flex items-center gap-4 sm:gap-6">
+    <section id="hero" class="border-b border-border pt-12 pb-10 sm:pt-16 sm:pb-12">
+      <p class="font-code text-xs tracking-[0.14em] text-accent uppercase">
+        Engineering notes
+      </p>
+      <h1 class="mt-5 font-serif text-5xl leading-none tracking-tight sm:text-7xl">
+        {SITE.author}
+      </h1>
+      <p class="mt-5 max-w-[34em] font-serif text-xl leading-snug text-soft sm:text-2xl">
+        {SITE.tagline}
+      </p>
+      <div class="mt-8 flex items-center gap-4">
         <img
           src="/images/profile.jpeg"
           alt="Tomaz Fernandes"
-          class="size-20 rounded-full object-cover sm:size-24"
+          class="size-14 shrink-0 rounded-full object-cover"
         />
-        <div>
-          <h1 class="text-3xl font-bold sm:text-4xl">
-            Pragmatic Distributed Systems
-          </h1>
-          <p class="inline-flex items-center gap-2 text-lg opacity-75">
-            by Tomaz Fernandes
-            <a
-              target="_blank"
-              href="/rss.xml"
-              aria-label="rss feed"
-              title="RSS Feed"
-            >
-              <IconRss
-                width={16}
-                height={16}
-                class="stroke-accent stroke-3 rtl:-rotate-90"
-              />
-              <span class="sr-only">RSS Feed</span>
-            </a>
-          </p>
-        </div>
+        <p class="text-sm leading-relaxed text-soft">
+          Tech lead · payments, reconciliation and compliance ·
+          fiat rails, crypto and stablecoins
+          <span class="block h-2" aria-hidden="true"></span>
+          Lead maintainer of the SQS integration in
+          <a href="/spring-cloud-aws/" class={link}>Spring Cloud AWS</a>
+          ·
+          <a href="https://builder.aws.com/community/@tomazfernandes" target="_blank" rel="noopener noreferrer" class={link}>AWS Community Builder</a>
+        </p>
       </div>
-
-      <hr class="my-3 border-border dark:opacity-30" />
-      <p class="mt-3">
-        💻 Software Engineer, 10+ years of experience
-      </p>
-      <p class="mt-3">
-        🍃 Lead maintainer for SQS in <a href="/spring-cloud-aws/" class="no-underline hover:underline hover:decoration-dotted hover:underline-offset-4">Spring Cloud AWS</a>
-      </p>
-      <p class="mt-3">
-        ☁️ <a href="https://builder.aws.com/community/@tomazfernandes" target="_blank" rel="noopener noreferrer" class="no-underline hover:underline hover:decoration-dotted hover:underline-offset-4">AWS Community Builder</a>
-      </p>
-      <hr class="my-3 border-border dark:opacity-30" />
-      <h2 class="mt-3 text-lg font-semibold">Engineering themes I care about</h2>
-      <ul class="mt-2 space-y-3">
-        <li>
-          <strong>Reliability and correctness:</strong> Designing systems that behave predictably under retries, failures, partial success, and changing production conditions.
-        </li>
-        <li>
-          <strong>Operability:</strong> Making systems observable, debuggable, documented, and safe for teams to run.
-        </li>
-        <li>
-          <strong>Delivery strategy:</strong> Breaking backend work into small, reversible slices that enable early validation and reduce rollout risk.
-        </li>
-        <li>
-          <strong>Technical clarity:</strong> Using ADRs, contracts, examples, and implementation notes to make decisions easier to understand, adopt, and evolve.
-        </li>
-      </ul>
-      <hr class="my-3 border-border dark:opacity-30" />
-      <h2 class="mt-3 text-lg font-semibold">Start here:</h2>
       <a
-        href="/posts/from-sqslistener-to-your-method/"
-        class="mt-2 inline-block rounded border border-accent px-4 py-2 text-accent hover:bg-accent hover:text-background transition-colors"
+        href="/spring-cloud-aws/"
+        class="mt-6 inline-block rounded-sm border border-accent px-4 py-2 text-sm font-medium text-accent transition-colors hover:bg-accent hover:text-background"
       >
-        What Happens Between @SqsListener and Your Method
+        Learn more about my open-source work →
       </a>
     </section>
 
-    {
-      featuredPosts.length > 0 && (
-        <section
-          id="featured"
-          class:list={[
-            "pt-12 pb-6",
-            { "border-b border-border dark:border-opacity-30": recentPosts.length > 0 },
-          ]}
-        >
-          <h2 class="text-2xl font-semibold tracking-wide">Featured</h2>
-          <ul>
-            {featuredPosts.map(data => (
-              <Card variant="h3" {...data} />
-            ))}
-          </ul>
-        </section>
-      )
-    }
+    <section id="start" class="border-b border-border py-10">
+      <h2 class={eyebrow}>Start here</h2>
+      <a
+        href={postUrl(start)}
+        class="group mt-5 block rounded-sm border border-border bg-paper p-6 transition-colors hover:border-accent sm:p-8"
+      >
+        <span class="font-code text-xs text-soft">
+          {start.data.pubDatetime.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
+        </span>
+        <h3 class="mt-3 font-serif text-2xl leading-snug sm:text-3xl">{start.data.title}</h3>
+        <p class="mt-2 text-soft">{start.data.description}</p>
+        <span class="mt-4 inline-block text-sm font-medium text-accent group-hover:underline group-hover:underline-offset-4">
+          Read the post →
+        </span>
+      </a>
+      <p class="mt-5 text-sm">
+        <a href="/posts/" class="font-medium text-accent hover:underline hover:underline-offset-4">All posts →</a>
+        <span class="mx-2 text-soft">·</span>
+        <a href="/rss.xml" class="font-medium text-accent hover:underline hover:underline-offset-4">RSS</a>
+      </p>
+    </section>
 
-    {
-      recentPosts.length > 0 && (
-        <section id="recent-posts" class="pt-12 pb-6">
-          <h2 class="text-2xl font-semibold tracking-wide">Recent Posts</h2>
-          <ul>
-            {recentPosts.map(
-              (data, index) =>
-                index < SITE.postPerIndex && <Card variant="h3" {...data} />
-            )}
-          </ul>
-        </section>
-      )
-    }
+    {morePosts.length > 0 && (
+    <section id="writing" class="border-b border-border py-10">
+      <h2 class={eyebrow}>Writing</h2>
+      <ul class="mt-5">
+        {
+          morePosts.map(post => (
+            <li class="grid gap-1 border-t border-border py-4 first:border-t-0 first:pt-0 sm:grid-cols-[7rem_1fr] sm:gap-5">
+              <span class="font-code text-xs leading-7 text-soft">
+                {post.data.pubDatetime.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
+              </span>
+              <div>
+                <a href={postUrl(post)} class="font-serif text-xl leading-snug underline decoration-border decoration-1 underline-offset-[5px] hover:text-accent hover:decoration-accent">
+                  {post.data.title}
+                </a>
+                <p class="mt-1 text-sm text-soft">{post.data.description}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <a href="/posts/" class="mt-6 inline-block text-sm font-medium text-accent hover:underline hover:underline-offset-4">
+        All posts →
+      </a>
+    </section>
+    )}
 
-    <div class="my-8 text-center">
-      <LinkButton href="/posts/">
-        All Posts
-        <IconArrowRight class="inline-block rtl:-rotate-180" />
-      </LinkButton>
-    </div>
+    <section id="open-source" class="py-10">
+      <h2 class={eyebrow}>Open source</h2>
+      <div class="mt-5 grid gap-4 sm:grid-cols-2">
+        {
+          projects.map(p => (
+            <div class="flex flex-col rounded-sm border border-border bg-paper p-5">
+              <h3 class="font-serif text-xl leading-tight font-semibold">{p.project}</h3>
+              <p class="font-serif text-lg leading-snug text-accent">{p.feature}</p>
+              <p class="mt-3 text-sm text-soft">{p.line}</p>
+              <div class="mt-auto pt-5">
+                <div class="border-l-2 border-accent pl-4">
+                  <div class="font-serif text-3xl leading-none">{p.value}</div>
+                  <div class="mt-1 text-xs text-soft">{p.label}</div>
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+      <a href="/spring-cloud-aws/" class="mt-5 inline-block text-sm font-medium text-accent hover:underline hover:underline-offset-4">
+        More on my open-source work →
+      </a>
+    </section>
+
   </main>
   <Footer />
 </Layout>

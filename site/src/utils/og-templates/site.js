@@ -84,8 +84,8 @@ export default async () => {
                           {
                             type: "p",
                             props: {
-                              style: { fontSize: 28 },
-                              children: SITE.desc,
+                              style: { fontSize: 36 },
+                              children: SITE.tagline,
                             },
                           },
                         ],
@@ -122,7 +122,7 @@ export default async () => {
       width: 1200,
       height: 630,
       embedFont: true,
-      fonts: await loadGoogleFonts(SITE.title + SITE.desc + SITE.website),
+      fonts: await loadGoogleFonts(SITE.title + SITE.tagline + SITE.website),
     }
   );
 };

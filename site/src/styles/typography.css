@@ -13,6 +13,12 @@
       @apply mb-3 text-foreground;
     }
 
+    h1,
+    h2,
+    h3 {
+      @apply font-serif font-normal tracking-tight;
+    }
+
     h3 {
       @apply italic;
     }
