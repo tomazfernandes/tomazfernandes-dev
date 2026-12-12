@@ -149,7 +149,7 @@ const issue = (repoPath: string, n: number) => `https://github.com/${repoPath}/i
         <h1 class="text-2xl tracking-wider sm:text-3xl">{title}</h1>
         <p class="text-lg">
           I've been the lead maintainer of the Amazon SQS integration in <a
-            href={repo}
+            href={`${repo}#getting-in-touch`}
             {...ext}>Spring Cloud AWS</a
           > since I redesigned and rebuilt it from the ground up for 3.0 in 2022. Before that, I contributed the <a
             href="https://docs.spring.io/spring-kafka/reference/retrytopic.html"
@@ -201,7 +201,11 @@ const issue = (repoPath: string, n: number) => `https://github.com/${repoPath}/i
         the new integration. Three months later I joined
         the core team, and I've led the SQS module since: reviewing and merging pull
         requests, collaborating with users and contributors in issues and discussions, and shaping its
-        architecture and direction.
+        architecture and direction. In recognition of my work on the project, I
+        was invited to join the <a
+          href="https://builder.aws.com/community/@tomazfernandes"
+          {...ext}>AWS Community Builders</a
+        > program.
       </p>
 
       <p class:list={["not-prose mt-8", eyebrow]}>SQS, since Spring Cloud AWS 3.0</p>
@@ -346,6 +350,10 @@ const issue = (repoPath: string, n: number) => `https://github.com/${repoPath}/i
           href={`${repo}/graphs/contributors`}
           {...ext}>contributors page</a
         >.
+      </p>
+      <p>
+        And thanks to Corey Strausman, from the AWS Community Builders program,
+        for inviting me to join.
       </p>
 
       <h2>Some of what has been said about it</h2>
