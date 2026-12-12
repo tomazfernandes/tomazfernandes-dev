@@ -13,7 +13,7 @@ I write about distributed systems: reliability, observability, messaging, and sh
 
 ## About my OSS work
 
-- Lead maintainer for SQS in <a href="https://github.com/awspring/spring-cloud-aws" target="_blank" rel="noopener noreferrer">Spring Cloud AWS</a>.
+- Lead maintainer for SQS in <a href="https://github.com/awspring/spring-cloud-aws" target="_blank" rel="noopener noreferrer">Spring Cloud AWS</a>. More on that work on the [Spring Cloud AWS](/spring-cloud-aws/) page.
 - <a href="https://builder.aws.com/community/@tomazfernandes" target="_blank" rel="noopener noreferrer">AWS Community Builder</a>.
 - Author of Spring Cloud AWS SQS articles on <a href="https://www.baeldung.com/author/tomazfernandes" target="_blank" rel="noopener noreferrer">Baeldung</a>.
 - Contributed the <a href="https://docs.spring.io/spring-kafka/reference/retrytopic.html" target="_blank" rel="noopener noreferrer">non-blocking delayed retries</a> feature in Spring for Apache Kafka.

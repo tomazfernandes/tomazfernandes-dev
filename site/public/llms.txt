@@ -8,6 +8,7 @@
 - **Role:** Software Engineer (10+ years)
 - **Location:** Rio de Janeiro, Brazil
 - **OSS:** Lead maintainer for SQS in [Spring Cloud AWS](https://github.com/awspring/spring-cloud-aws). Rewrote the SQS integration in Spring Cloud AWS 3.0.
+- **Spring Cloud AWS page:** [Spring Cloud AWS](https://tomazfernandes.dev/spring-cloud-aws/): the problems behind the SQS integration and the Spring for Apache Kafka non-blocking retries, how they work, his role as designer and maintainer, and further reading.
 - **Spring contributions:** Contributed the [non-blocking delayed retries](https://docs.spring.io/spring-kafka/reference/retrytopic.html) feature in Spring for Apache Kafka.
 - **Community:** [AWS Community Builder](https://builder.aws.com/community/@tomazfernandes).
 - **Writing elsewhere:** Author of Spring Cloud AWS SQS articles on [Baeldung](https://www.baeldung.com/author/tomazfernandes).
