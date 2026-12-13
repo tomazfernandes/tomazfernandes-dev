@@ -1,7 +1,7 @@
 import { Resvg } from "@resvg/resvg-js";
 import { type CollectionEntry } from "astro:content";
-import postOgImage from "./og-templates/post";
-import siteOgImage from "./og-templates/site";
+import { SITE } from "@/config";
+import card from "./og-templates/card";
 
 function svgBufferToPngBuffer(svg: string) {
   const resvg = new Resvg(svg);
@@ -9,12 +9,15 @@ function svgBufferToPngBuffer(svg: string) {
   return pngData.asPng();
 }
 
-export async function generateOgImageForPost(post: CollectionEntry<"blog">) {
-  const svg = await postOgImage(post);
+export async function generateOgImage(title: string, subtitle?: string) {
+  const svg = await card({ title, subtitle });
   return svgBufferToPngBuffer(svg);
 }
 
-export async function generateOgImageForSite() {
-  const svg = await siteOgImage();
-  return svgBufferToPngBuffer(svg);
+export function generateOgImageForPost(post: CollectionEntry<"blog">) {
+  return generateOgImage(post.data.title, post.data.description);
+}
+
+export function generateOgImageForSite() {
+  return generateOgImage(SITE.title, SITE.tagline);
 }
