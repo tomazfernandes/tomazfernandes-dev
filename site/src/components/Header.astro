@@ -19,6 +19,8 @@ const taglineLines =
 const currentPath =
   pathname.endsWith("/") && pathname !== "/" ? pathname.slice(0, -1) : pathname;
 
+const isHome = currentPath === "/";
+
 const isActive = (path: string) => {
   const currentPathArray = currentPath.split("/").filter(p => p.trim());
   const pathArray = path.split("/").filter(p => p.trim());
@@ -47,6 +49,7 @@ const isActive = (path: string) => {
       "flex items-baseline justify-between md:items-center",
     ]}
   >
+    {!isHome && (
     <a
       href="/"
       aria-label={`${SITE.author}, home`}
@@ -58,6 +61,7 @@ const isActive = (path: string) => {
         <span class="mt-1 text-[11px] leading-snug text-soft">{taglineLines.map(l => <span class="block">{l}</span>)}</span>
       </span>
     </a>
+    )}
     <nav
       id="nav-menu"
       class="flex w-full flex-col items-center md:ms-2 md:flex-row md:justify-end md:space-x-2 md:py-0"
