@@ -9,7 +9,10 @@ function svgBufferToPngBuffer(svg: string) {
   return pngData.asPng();
 }
 
-export async function generateOgImage(title: string, subtitle?: string) {
+export async function generateOgImage(
+  title: string,
+  subtitle?: string | [string, string][]
+) {
   const svg = await card({ title, subtitle });
   return svgBufferToPngBuffer(svg);
 }

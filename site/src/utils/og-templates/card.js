@@ -75,7 +75,27 @@ export default async function card({ title, subtitle }) {
               },
               title
             ),
-            subtitle
+            Array.isArray(subtitle)
+              ? // Several short lines, each "lead · rest", the lead in the text colour.
+                el(
+                  "div",
+                  {
+                    display: "flex",
+                    flexDirection: "column",
+                    marginTop: size >= 80 ? 28 : 24,
+                    fontSize: 30,
+                    lineHeight: 1.45,
+                    color: COLORS.muted,
+                  },
+                  subtitle.map(([lead, rest]) =>
+                    el("div", { display: "flex" }, [
+                      el("span", { color: COLORS.text, fontWeight: 500 }, lead),
+                      el("span", { margin: "0 12px", color: COLORS.accent }, "·"),
+                      el("span", {}, rest),
+                    ])
+                  )
+                )
+              : subtitle
               ? el(
                   "div",
                   {
