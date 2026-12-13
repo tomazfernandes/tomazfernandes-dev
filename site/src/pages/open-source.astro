@@ -4,11 +4,23 @@ import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import { SITE } from "@/config";
+import { Code } from "astro:components";
 
 const title = "Open-source work";
 const pageTitle = "Open-source work: Spring Cloud AWS and Spring Kafka";
 const description =
   "My open-source work: lead maintainer of the SQS integration in Spring Cloud AWS, and the non-blocking retries I contributed to Spring for Apache Kafka.";
+
+const sqsSnippet = `sqsTemplate.send(to -> to
+    .queue("orders.fifo")
+    .payload(order)
+    .messageGroupId(order.customerId()));`;
+const kafkaSnippet = `@RetryableTopic(attempts = "4",
+    backOff = @BackOff(delay = 1000,
+        multiplier = 2))
+@KafkaListener(topics = "orders")
+public void process(Order order) { ... }`;
+const codeThemes = { light: "min-light", dark: "night-owl" } as const;
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
@@ -287,6 +299,10 @@ const issue = (repoPath: string, n: number) => `https://github.com/${repoPath}/i
           The four stages every <code class="font-code">@SqsListener</code> runs on.
         </figcaption>
       </figure>
+      <Code code={sqsSnippet} lang="java" themes={codeThemes} defaultColor={false} />
+      <p class="-mt-2 text-sm">
+        <a href="https://docs.awspring.io/spring-cloud-aws/docs/4.2.2/reference/html/index.html#sqs-template-send" {...ext}>See the reference docs</a>
+      </p>
       <p>
         For a walkthrough of how it works, read my post <a href={post}
           >What Happens Between @SqsListener and Your Method</a
@@ -331,6 +347,10 @@ const issue = (repoPath: string, n: number) => `https://github.com/${repoPath}/i
         >, merged in February 2021 and released in 2.7. Failed records move to
         retry topics and are consumed again after a delay, so the main topic
         keeps flowing.
+      </p>
+      <Code code={kafkaSnippet} lang="java" themes={codeThemes} defaultColor={false} />
+      <p class="-mt-2 text-sm">
+        <a href="https://docs.spring.io/spring-kafka/reference/retrytopic.html" {...ext}>See the reference docs</a>
       </p>
       <p>
         I kept working on it closely with the team through April 2022, with <a
